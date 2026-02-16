@@ -6,7 +6,6 @@ import eyed3
 import flask
 import os 
 import requests
-import json
 from bs4 import BeautifulSoup
 from rauth import OAuth2Service
 
@@ -40,8 +39,7 @@ def truncate_title(song_title):
 
 
 def get_song_lyrics(my_song_link):
-    if my_song_link != False:
-        
+    if my_song_link:
         page = requests.get(my_song_link)
         print(page.status_code) #just for debugging and testing
         soup = BeautifulSoup(page.content, 'html.parser')
@@ -94,15 +92,11 @@ def get_authorize_code(authorize_code_url):
     return authorize_code_url
 
 if __name__ == "__main__":
-
-
-
     # save client secret in local file on this computer
 
     my_consumer_key = "jymJxl3NxzxFEQGZ5hvWWV7b5L0VNrojGSBVxfAGBmQCQ53F6oVIPhcxQ1Tk_2Ld"
 
     # if doesn't work check this secret key
-
     my_consumer_secret = open('secret.txt', 'r').read()
     my_consumer_secret = my_consumer_secret[:len(my_consumer_secret)-1:]
     my_request_token_url = 'https://api.genius.com/oauth/request_token'
